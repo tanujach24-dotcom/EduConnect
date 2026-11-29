@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduConnect — Learn Together</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="auth" class="auth-wrap">
+  <div class="auth-card">
+    <div class="brand-mark">E</div><p class="eyebrow">YOUR STUDENT COMMUNITY</p>
+    <h1>Learn better,<br><span>together.</span></h1>
+    <p class="muted">Connect with learners, share knowledge and grow together.</p>
+    <div class="tabs"><button class="tab active" onclick="showAuth('login')">Log in</button><button class="tab" onclick="showAuth('register')">Create account</button></div>
+    <form id="loginForm" onsubmit="login(event)">
+      <label>Username</label><input id="loginUser" required placeholder="e.g. demo">
+      <label>Password</label><input id="loginPass" type="password" required placeholder="Your password">
+      <button class="primary full">Log in to EduConnect</button>
+    </form>
+    <form id="registerForm" class="hidden" onsubmit="register(event)">
+      <label>Full name</label><input id="regName" required placeholder="Your name">
+      <label>Username</label><input id="regUser" required minlength="3" placeholder="Choose a username">
+      <label>Password</label><input id="regPass" type="password" required minlength="4" placeholder="At least 4 characters">
+      <div class="two"><div><label>Department</label><input id="regDept" placeholder="Computer Science"></div><div><label>Year</label><input id="regYear" placeholder="2nd Year"></div></div>
+      <button class="primary full">Create my account</button>
+    </form>
+    <p class="hint">Demo login: <b>demo</b> / <b>demo123</b></p><p id="authMsg" class="message"></p>
+  </div>
+  <div class="auth-art"><div class="orb orb1"></div><div class="orb orb2"></div><div class="art-copy"><span class="pill">✦ LEARN • SHARE • INSPIRE</span><h2>A community where<br>curiosity connects us.</h2><p>Ask questions. Share your notes. Find your people.</p><div class="mini-stat"><b>One community</b><span>Endless ways to learn</span></div></div></div>
+</div>
+<div id="app" class="app hidden">
+  <aside class="sidebar">
+    <div class="logo"><span class="brand-mark small">E</span><span>edu<span class="purple">connect</span></span></div>
+    <p class="nav-label">MENU</p>
+    <button class="nav active" data-page="feed" onclick="navigate('feed')">◫ <span>Home feed</span></button>
+    <button class="nav" data-page="materials" onclick="navigate('materials')">▤ <span>Study materials</span></button>
+    <button class="nav" data-page="questions" onclick="navigate('questions')">◌ <span>Doubt forum</span></button>
+    <button class="nav" data-page="groups" onclick="navigate('groups')">♧ <span>Study groups</span></button>
+    <button class="nav" data-page="quiz" onclick="navigate('quiz')">✳ <span>Quiz zone</span></button>
+    <button class="nav" data-page="leaderboard" onclick="navigate('leaderboard')">♛ <span>Leaderboard</span></button>
+    <div class="side-bottom"><div class="user-mini"><div class="avatar" id="sideAvatar">S</div><div><b id="sideName">Student</b><small id="sideDept">Learner</small></div></div><button class="nav" onclick="logout()">↪ <span>Log out</span></button></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><p class="eyebrow" id="dateLabel">STUDENT COMMUNITY</p><h2 id="pageTitle">Good to see you 👋</h2></div><div class="top-actions"><button class="icon-btn" onclick="navigate('notifications')" title="Notifications">♧</button><div class="avatar" id="topAvatar">S</div></div></header>
+    <section id="content" class="content"></section>
+  </main>
+  <aside class="rightbar">
+    <div class="right-card profile-card"><div class="profile-cover"></div><div class="avatar large" id="profileAvatar">S</div><h3 id="profileName">Student</h3><p id="profileDept" class="muted">Department</p><div class="profile-points"><b id="profilePoints">0</b><span>learning points</span></div><p class="small-muted">Keep sharing what you learn. Every contribution helps someone grow.</p></div>
+    <div class="right-card"><div class="card-heading"><h3>Daily reminder</h3><span>✦</span></div><p class="quote">“The beautiful thing about learning is that nobody can take it away from you.”</p><small class="muted">— B.B. King</small></div>
+    <div class="right-card"><div class="card-heading"><h3>Quick links</h3></div><button class="quick-link" onclick="navigate('questions')">Ask a doubt <span>→</span></button><button class="quick-link" onclick="navigate('materials')">Share study notes <span>→</span></button></div>
+    <p class="footer-note">EduConnect · Student learning community</p>
+  </aside>
+</div>
+<div id="toast" class="toast"></div>
+<script src="/app.js"></script>
+</body></html>
